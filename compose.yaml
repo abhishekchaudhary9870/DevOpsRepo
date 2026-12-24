@@ -1,0 +1,12 @@
+services:
+  api:
+    build: ./api
+    ports:
+      - "3000:3000"
+  mongo:
+    image: mongo:8
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
