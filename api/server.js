@@ -20,9 +20,15 @@ app.get('/health', async (req, res) => {
   try {
     await client.db('shop').command({ ping: 1 });
     res.send('ok');
-  } catch {
+  }    catch (err) {
+    console.error('health check failed:', err.message);
     res.status(503).send('db unreachable');
   }
 });
 
-app.listen(3000);
+client.connect()
+  .then(() => app.listen(3000, () => console.log('api listening on 3000')))
+  .catch((err) => {
+    console.error('startup failed:', err.message);
+    process.exit(1);
+  });
