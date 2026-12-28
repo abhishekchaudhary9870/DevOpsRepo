@@ -31,4 +31,4 @@ client.connect()
   .catch((err) => {
     console.error('startup failed:', err.message);
     process.exit(1);
-  });
+  });const broken = ;
