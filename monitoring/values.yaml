@@ -1,0 +1,23 @@
+prometheus:
+  prometheusSpec:
+    retention: 1d
+    serviceMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        memory: 400Mi
+      limits:
+        memory: 1Gi
+grafana:
+  resources:
+    requests:
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false

@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: api-alerts
+  namespace: default
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: api
+      rules:
+        - alert: ApiNoAvailablePods
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="api"} < 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: No API pods are available
+        - alert: ApiHighErrorRate
+          expr: |
+            sum(rate(http_request_duration_seconds_count{route="/orders",status=~"5.."}[2m]))
+            / sum(rate(http_request_duration_seconds_count{route="/orders"}[2m])) > 0.05
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5% of order requests are failing
