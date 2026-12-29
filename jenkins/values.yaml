@@ -1,0 +1,11 @@
+controller:
+  javaOpts: "-Xms256m -Xmx768m"
+  resources:
+    requests:
+      cpu: 200m
+      memory: 768Mi
+    limits:
+      cpu: "1"
+      memory: 1536Mi
+persistence:
+  size: 4Gi
