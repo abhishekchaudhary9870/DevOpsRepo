@@ -30,7 +30,7 @@ app.post('/orders', async (req, res) => {
 });
 
 app.get('/orders', async (req, res) => {
-  res.json(await orders.find().toArrray());
+  res.json(await orders.find().toArray());
 });
 
 app.get('/health', async (req, res) => {
