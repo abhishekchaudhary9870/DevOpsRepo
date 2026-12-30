@@ -44,6 +44,7 @@ spec:
       steps {
         container('kubectl') {
           sh 'kubectl rollout status deployment/api -n default --timeout=90s'
+          sh "curl -fsS --max-time 5 http://api.default.svc.cluster.local:3000/orders -o /dev/null"
         }
       }
       post {
