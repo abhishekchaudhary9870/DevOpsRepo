@@ -31,6 +31,13 @@ jobs:
       - name: Build image
         run: docker build -t shop-api:${{ github.sha }} ./api
 
+      - name: Smoke test
+        run: |
+          docker network create test
+          docker run -d --name mongo --network test mongo:8
+          docker run -d --name api --network test -p 3000:3000 -e MONGO_URL=mongodb://mongo:27017 shop-api:${{ github.sha }}
+          curl --fail --retry 15 --retry-delay 2 --retry-all-errors http://localhost:3000/orders || { docker logs api; exit 1; }
+
       - name: Scan image
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
         with:
